@@ -1,0 +1,14 @@
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\bin\Debug\net8.0\KoktajleAutomat.exe
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\bin\Debug\net8.0\KoktajleAutomat.deps.json
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\bin\Debug\net8.0\KoktajleAutomat.runtimeconfig.json
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\bin\Debug\net8.0\KoktajleAutomat.dll
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\bin\Debug\net8.0\KoktajleAutomat.pdb
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\obj\Debug\net8.0\KoktajleAutomat.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\obj\Debug\net8.0\KoktajleAutomat.AssemblyInfoInputs.cache
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\obj\Debug\net8.0\KoktajleAutomat.AssemblyInfo.cs
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\obj\Debug\net8.0\KoktajleAutomat.csproj.CoreCompileInputs.cache
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\obj\Debug\net8.0\KoktajleAutomat.dll
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\obj\Debug\net8.0\refint\KoktajleAutomat.dll
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\obj\Debug\net8.0\KoktajleAutomat.pdb
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\obj\Debug\net8.0\KoktajleAutomat.genruntimeconfig.cache
+C:\Users\User\Desktop\Projekt_koktajle\Wersja_w_trakcie\KoktajleAutomat\obj\Debug\net8.0\ref\KoktajleAutomat.dll

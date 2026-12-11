@@ -1,0 +1,140 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Diagram klas" id="diagram-klas">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2100" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tytul" value="Diagram klas – Automat z koktajlami owocowymi (wzorzec Decorator)" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="900" height="40" />
+        </mxCell>
+        <mxCell id="Skladnik" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Skladnik&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Nazwa: string&lt;br/&gt;+ Ilosc: int&lt;br/&gt;+ Jednostka: string&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Skladnik(nazwa, ilosc, jednostka)&lt;br/&gt;+ ToString(): string&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="100" width="260" height="144" />
+        </mxCell>
+        <mxCell id="IKoktajl" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;interface&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IKoktajl&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Rodzaj: string { get; }&lt;br/&gt;+ Opis: string { get; }&lt;br/&gt;+ Cena: decimal { get; }&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ PobierzSkladniki(): List&amp;lt;Skladnik&amp;gt;&lt;br/&gt;+ PobierzDodatki(): List&amp;lt;string&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="565" y="100" width="290" height="161" />
+        </mxCell>
+        <mxCell id="Karta" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;laquo;static&amp;raquo;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;KartaKoktajli&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Bazy: List&amp;lt;(string, Func&amp;lt;IKoktajl&amp;gt;)&amp;gt;&lt;br/&gt;+ Dodatki: List&amp;lt;(string, Func&amp;lt;IKoktajl, IKoktajl&amp;gt;)&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="960" y="100" width="390" height="118" />
+        </mxCell>
+        <mxCell id="Bazowy" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&lt;i&gt;KoktajlBazowy&lt;/i&gt;&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Rodzaj: string {abstract}&lt;br/&gt;+ Cena: decimal {abstract}&lt;br/&gt;+ Opis: string&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ PobierzSkladniki(): List&amp;lt;Skladnik&amp;gt; {abstract}&lt;br/&gt;+ PobierzDodatki(): List&amp;lt;string&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="360" width="320" height="144" />
+        </mxCell>
+        <mxCell id="Dekorator" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;&lt;i&gt;DodatekDecorator&lt;/i&gt;&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;# koktajl: IKoktajl&lt;br/&gt;# NazwaDodatku: string {abstract}&lt;br/&gt;# CenaDodatku: decimal {abstract}&lt;br/&gt;# SkladnikDodatku: Skladnik {abstract}&lt;br/&gt;+ Rodzaj: string&lt;br/&gt;+ Opis: string&lt;br/&gt;+ Cena: decimal&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;# DodatekDecorator(koktajl: IKoktajl)&lt;br/&gt;+ PobierzSkladniki(): List&amp;lt;Skladnik&amp;gt;&lt;br/&gt;+ PobierzDodatki(): List&amp;lt;string&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="980" y="330" width="340" height="229" />
+        </mxCell>
+        <mxCell id="Trusk" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;KoktajlTruskawkowy&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Rodzaj = &amp;quot;Truskawkowy&amp;quot;&lt;br/&gt;+ Cena = 12,00&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ PobierzSkladniki(): List&amp;lt;Skladnik&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="650" width="235" height="110" />
+        </mxCell>
+        <mxCell id="Banan" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;KoktajlBananowy&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Rodzaj = &amp;quot;Bananowy&amp;quot;&lt;br/&gt;+ Cena = 11,00&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ PobierzSkladniki(): List&amp;lt;Skladnik&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="650" width="235" height="110" />
+        </mxCell>
+        <mxCell id="Mango" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;KoktajlMangowy&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Rodzaj = &amp;quot;Mangowy&amp;quot;&lt;br/&gt;+ Cena = 14,00&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ PobierzSkladniki(): List&amp;lt;Skladnik&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="650" width="235" height="110" />
+        </mxCell>
+        <mxCell id="DMiod" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;DodatekMiod&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;# NazwaDodatku = &amp;quot;Miód&amp;quot;&lt;br/&gt;# CenaDodatku = 1,50&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ DodatekMiod(koktajl: IKoktajl)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="760" y="650" width="205" height="110" />
+        </mxCell>
+        <mxCell id="DBor" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;DodatekBorowki&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;# NazwaDodatku = &amp;quot;Borówki&amp;quot;&lt;br/&gt;# CenaDodatku = 3,00&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ DodatekBorowki(koktajl: IKoktajl)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="980" y="650" width="220" height="110" />
+        </mxCell>
+        <mxCell id="DMieta" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;DodatekMieta&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;# NazwaDodatku = &amp;quot;Mięta&amp;quot;&lt;br/&gt;# CenaDodatku = 1,00&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ DodatekMieta(koktajl: IKoktajl)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1215" y="650" width="210" height="110" />
+        </mxCell>
+        <mxCell id="DLod" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;DodatekLod&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;# NazwaDodatku = &amp;quot;Kruszony lód&amp;quot;&lt;br/&gt;# CenaDodatku = 0,50&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ DodatekLod(koktajl: IKoktajl)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1440" y="650" width="215" height="110" />
+        </mxCell>
+        <mxCell id="Stat" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Statystyki&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- porcje: IEnumerable&amp;lt;PorcjaKoktajlu&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ LiczbaWgRodzaju(): IEnumerable&amp;lt;(string, int)&amp;gt;&lt;br/&gt;+ ZuzycieSkladnikow(): IEnumerable&amp;lt;Skladnik&amp;gt;&lt;br/&gt;+ PopularnoscDodatkow(): IEnumerable&amp;lt;(string, int)&amp;gt;&lt;br/&gt;+ SredniaCenaWgRodzaju(): IEnumerable&amp;lt;(string, decimal)&amp;gt;&lt;br/&gt;+ DrozszeNiz(kwota: decimal): IEnumerable&amp;lt;PorcjaKoktajlu&amp;gt;&lt;br/&gt;+ Przychod(): decimal&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="880" width="380" height="178" />
+        </mxCell>
+        <mxCell id="Porcja" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;PorcjaKoktajlu&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Id: int&lt;br/&gt;+ Data: DateTime&lt;br/&gt;+ Rodzaj: string&lt;br/&gt;+ Dodatki: List&amp;lt;string&amp;gt;&lt;br/&gt;+ Cena: decimal&lt;br/&gt;+ Skladniki: List&amp;lt;Skladnik&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;u&gt;+ UtworzZ(koktajl: IKoktajl, id: int): PorcjaKoktajlu&lt;/u&gt;&lt;br/&gt;+ DoLinii(): string&lt;br/&gt;&lt;u&gt;+ ZLinii(linia: string): PorcjaKoktajlu&lt;/u&gt;&lt;br/&gt;+ ToString(): string&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="410" y="880" width="380" height="229" />
+        </mxCell>
+        <mxCell id="Automat" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Automat&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- porcje: List&amp;lt;PorcjaKoktajlu&amp;gt;&lt;br/&gt;- nastepneId: int&lt;br/&gt;+ Magazyn: Magazyn&lt;br/&gt;+ Porcje: IReadOnlyList&amp;lt;PorcjaKoktajlu&amp;gt;&lt;br/&gt;+ «event» WystapilBlad: EventHandler&amp;lt;BladEventArgs&amp;gt;&lt;br/&gt;+ «event» KoktajlGotowy: EventHandler&amp;lt;PorcjaKoktajlu&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Przygotuj(koktajl: IKoktajl): PorcjaKoktajlu?&lt;br/&gt;+ ZapiszDoPliku(sciezka: string): bool&lt;br/&gt;+ WczytajZPliku(sciezka: string): int&lt;br/&gt;# ZglosBlad(operacja: string, ex: Exception)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="880" width="390" height="229" />
+        </mxCell>
+        <mxCell id="Magazyn" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Magazyn&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- stan: Dictionary&amp;lt;string, Skladnik&amp;gt;&lt;br/&gt;+ Stan: IEnumerable&amp;lt;Skladnik&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Dodaj(nazwa: string, ilosc: int, jednostka: string)&lt;br/&gt;+ UzupelnijStandardowo()&lt;br/&gt;+ Pobierz(skladniki: IEnumerable&amp;lt;Skladnik&amp;gt;)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1280" y="880" width="350" height="144" />
+        </mxCell>
+        <mxCell id="Brak" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;BrakSkladnikaException : Exception&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ NazwaSkladnika: string&lt;br/&gt;+ Potrzeba: int&lt;br/&gt;+ Dostepne: int&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ BrakSkladnikaException(nazwa, potrzeba, dostepne)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1680" y="880" width="320" height="127" />
+        </mxCell>
+        <mxCell id="Program" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Program&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- PlikDanych: string = &amp;quot;koktajle.txt&amp;quot;&lt;br/&gt;- automat: Automat&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&lt;u&gt;- Main()&lt;/u&gt;&lt;br/&gt;&lt;u&gt;- ZamowKoktajl()&lt;/u&gt;&lt;br/&gt;&lt;u&gt;- PokazPorcje()&lt;/u&gt;&lt;br/&gt;&lt;u&gt;- PokazStatystyki()&lt;/u&gt;&lt;br/&gt;&lt;u&gt;- PokazMagazyn()&lt;/u&gt;&lt;br/&gt;&lt;u&gt;- Demo()&lt;/u&gt;&lt;br/&gt;&lt;u&gt;- WczytajNumer(max: int): int&lt;/u&gt;&lt;br/&gt;&lt;u&gt;- Automat_WystapilBlad(sender, e: BladEventArgs)&lt;/u&gt;&lt;br/&gt;&lt;u&gt;- Automat_KoktajlGotowy(sender, porcja: PorcjaKoktajlu)&lt;/u&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="1220" width="380" height="246" />
+        </mxCell>
+        <mxCell id="Plik" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;PlikPorcji&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Sciezka: string&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ PlikPorcji(sciezka: string)&lt;br/&gt;+ Zapisz(porcje: IEnumerable&amp;lt;PorcjaKoktajlu&amp;gt;)&lt;br/&gt;+ Wczytaj(przyBledzie: Action&amp;lt;Exception&amp;gt;?): List&amp;lt;PorcjaKoktajlu&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="840" y="1220" width="390" height="127" />
+        </mxCell>
+        <mxCell id="Blad" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;BladEventArgs : EventArgs&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Operacja: string&lt;br/&gt;+ Wyjatek: Exception&lt;br/&gt;+ Czas: DateTime&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ BladEventArgs(operacja, wyjatek)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1280" y="1220" width="300" height="127" />
+        </mxCell>
+        <mxCell id="notka" value="&lt;b&gt;Role we wzorcu Decorator&lt;/b&gt;&lt;br/&gt;• IKoktajl – Komponent&lt;br/&gt;• KoktajlBazowy + podklasy – Konkretne komponenty&lt;br/&gt;• DodatekDecorator – Dekorator (ma IKoktajl i sam jest IKoktajl)&lt;br/&gt;• Dodatek* – Konkretne dekoratory&lt;br/&gt;&lt;br/&gt;Przykład: new DodatekMiod(new DodatekBorowki(new KoktajlBananowy()))" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1420" y="100" width="470" height="150" />
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=block;endSize=14;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.25;entryY=1;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Bazowy" target="IKoktajl">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=block;endSize=14;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=1;entryY=0.9;dashed=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Dekorator" target="IKoktajl">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="koktajl  1" style="startArrow=diamondThin;startSize=16;startFill=0;endArrow=open;endSize=10;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.3;entryX=0.85;entryY=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Dekorator" target="IKoktajl">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;endSize=14;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Trusk" target="Bazowy">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" style="endArrow=block;endSize=14;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Banan" target="Bazowy">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" style="endArrow=block;endSize=14;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Mango" target="Bazowy">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=block;endSize=14;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="DMiod" target="Dekorator">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="" style="endArrow=block;endSize=14;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="DBor" target="Dekorator">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="" style="endArrow=block;endSize=14;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="DMieta" target="Dekorator">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="" style="endArrow=block;endSize=14;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="DLod" target="Dekorator">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="«use»" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="IKoktajl" target="Skladnik">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e12" value="«create»" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.3;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Karta" target="IKoktajl">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e13" value="1" style="startArrow=diamondThin;startSize=16;startFill=1;endArrow=open;endSize=10;html=1;rounded=0;exitX=1;exitY=0.15;entryX=0;entryY=0.15;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Automat" target="Magazyn">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e14" value="0..*" style="startArrow=diamondThin;startSize=16;startFill=0;endArrow=open;endSize=10;html=1;rounded=0;exitX=0;exitY=0.15;entryX=1;entryY=0.15;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Automat" target="Porcja">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e15" value="«use»" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Automat" target="Plik">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="«event»" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.85;exitY=1;entryX=0.3;entryY=0;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Automat" target="Blad">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="«throws»" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Magazyn" target="Brak">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="«use»" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Stat" target="Porcja">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="«use»" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Program" target="Stat">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e20" value="1" style="endArrow=open;endSize=10;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.12;entryX=0;entryY=0.75;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="Program" target="Automat">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="815" y="1249" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
